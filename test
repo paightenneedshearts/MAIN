@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Tracker - Symptom Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+    body {
+        font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #dc143c 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .container {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+        max-width: 550px;
+        width: 100%;
+        padding: 30px;
+        border: 3px solid #dc143c;
+    }
+
+    /* Tablet Styles */
+    @media (min-width: 768px) {
+        .container {
+            padding: 45px;
+        }
+    }
+
+    /* Mobile Styles */
+    @media (max-width: 767px) {
+        body {
+            padding: 10px;
+        }
+
+        .container {
+            padding: 25px 20px;
+            border-radius: 20px;
+            border: 2px solid #dc143c;
+        }
+
+        .greeting {
+            font-size: 24px !important;
+        }
+
+        .subheading {
+            font-size: 18px !important;
+        }
+
+        .description {
+            font-size: 14px !important;
+        }
+
+        .logo {
+            font-size: 40px !important;
+        }
+
+        label {
+            font-size: 15px !important;
+        }
+
+        select {
+            padding: 14px !important;
+            font-size: 15px !important;
+        }
+
+        .btn {
+            padding: 16px !important;
+            font-size: 16px !important;
+        }
+
+        .hospital-info {
+            padding: 20px !important;
+        }
+
+        .hospital-info h3 {
+            font-size: 18px !important;
+        }
+
+        .hospital-name {
+            font-size: 19px !important;
+        }
+
+        .hospital-details {
+            font-size: 14px !important;
+        }
+
+        .result {
+            padding: 25px 20px !important;
+        }
+
+        .result h2 {
+            font-size: 20px !important;
+        }
+
+        .wait-time {
+            font-size: 36px !important;
+        }
+
+        .result p {
+            font-size: 14px !important;
+        }
+
+        .emergency-note {
+            padding: 15px !important;
+        }
+
+        .emergency-note p {
+            font-size: 13px !important;
+        }
+    }
+
+    /* Small Mobile Styles */
+    @media (max-width: 400px) {
+        .container {
+            padding: 20px 15px;
+        }
+
+        .greeting {
+            font-size: 22px !important;
+        }
+
+        .wait-time {
+            font-size: 32px !important;
+        }
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .greeting {
+        color: #1e3c72;
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        letter-spacing: -0.5px;
+    }
+
+    .subheading {
+        color: #dc143c;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .description {
+        color: #555;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .logo {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .form-group {
+        margin-bottom: 28px;
+    }
+
+    label {
+        display: block;
+        color: #1e3c72;
+        font-weight: 700;
+        margin-bottom: 12px;
+        font-size: 17px;
+        letter-spacing: 0.3px;
+    }
+
+    select {
+        width: 100%;
+        padding: 16px;
+        border: 2px solid #2a5298;
+        border-radius: 12px;
+        font-size: 16px;
+        color: #333;
+        background-color: #f8f9ff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+
+    select:focus {
+        outline: none;
+        border-color: #dc143c;
+        background-color: white;
+        box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
+    }
+
+    select:hover {
+        border-color: #dc143c;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #dc143c 0%, #b91038 100%);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(220, 20, 60, 0.4);
+        background: linear-gradient(135deg, #ff1744 0%, #dc143c 100%);
+    }
+
+    .btn:active {
+        transform: translateY(-1px);
+    }
+
+    .hospital-info {
+        margin-top: 30px;
+        padding: 25px;
+        background: linear-gradient(135deg, #f8f9ff 0%, #e3f2fd 100%);
+        border-radius: 15px;
+        border: 2px solid #2a5298;
+        display: none;
+        animation: slideIn 0.5s ease;
+    }
+
+    .hospital-info h3 {
+        color: #1e3c72;
+        font-size: 20px;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .hospital-name {
+        color: #dc143c;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .hospital-details {
+        color: #555;
+        font-size: 15px;
+        line-height: 1.8;
+        margin-top: 10px;
+    }
+
+    .hospital-details p {
+        margin: 5px 0;
+    }
+
+    .result {
+        margin-top: 35px;
+        padding: 30px;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border-radius: 18px;
+        text-align: center;
+        display: none;
+        animation: slideIn 0.5s ease;
+        border: 3px solid #dc143c;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .result h2 {
+        color: white;
+        font-size: 24px;
+        margin-bottom: 18px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .wait-time {
+        font-size: 42px;
+        font-weight: 800;
+        color: white;
+        margin: 15px 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .result p {
+        color: white;
+        font-size: 15px;
+        margin-top: 18px;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+
+    .emergency-note {
+        background: #fff5f5;
+        border-left: 5px solid #dc143c;
+        padding: 18px;
+        margin-top: 25px;
+        border-radius: 8px;
+        border: 2px solid #ffcdd2;
+    }
+
+    .emergency-note p {
+        color: #c62828;
+        font-size: 14px;
+        line-height: 1.7;
+        font-weight: 600;
+    }
+
+    .divider {
+        height: 2px;
+        background: linear-gradient(90deg, #1e3c72 0%, #dc143c 50%, #1e3c72 100%);
+        margin: 25px 0;
+        opacity: 0.3;
+    }
+
+    .icon {
+        margin-right: 8px;
+    }
+</style>
+
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🏥</div>
+            <h1 class="greeting">Hello! How May We Help You Today?</h1>
+            <div class="divider"></div>
+            <p class="subheading">ER Tracker - Symptom Assessment</p>
+            <p class="description">Select your parish and symptoms to find the nearest hospital and estimated wait time</p>
+        </div>
+
+
+    <form id="symptomForm">
+        <div class="form-group">
+            <label for="parish">📍 Select Your Parish</label>
+            <select id="parish" required>
+                <option value="">-- Select Your Parish --</option>
+                <option value="kingston">Kingston</option>
+                <option value="st-andrew">St. Andrew</option>
+                <option value="st-thomas">St. Thomas</option>
+                <option value="portland">Portland</option>
+                <option value="st-mary">St. Mary</option>
+                <option value="st-ann">St. Ann</option>
+                <option value="trelawny">Trelawny</option>
+                <option value="st-james">St. James</option>
+                <option value="hanover">Hanover</option>
+                <option value="westmoreland">Westmoreland</option>
+                <option value="st-elizabeth">St. Elizabeth</option>
+                <option value="manchester">Manchester</option>
+                <option value="clarendon">Clarendon</option>
+                <option value="st-catherine">St. Catherine</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="symptom">🩺 What symptoms are you experiencing?</label>
+            <select id="symptom" required>
+                <option value="">-- Please Select Your Symptom --</option>
+                <option value="5-10">Severe Blood Loss</option>
+                <option value="10-20-bones">Broken Bones and Fractures</option>
+                <option value="12-chest">Sudden Chest Pain</option>
+                <option value="15">Difficulty Breathing</option>
+                <option value="10-20-neuro">Sudden Neurologic Changes</option>
+                <option value="15-30-abdominal">Severe Abdominal Pain</option>
+                <option value="15-30-head">Head or Spine Injury</option>
+                <option value="12-allergic">Severe Allergic Reaction</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Find Hospital & Wait Time</button>
+    </form>
+
+    <div id="hospitalInfo" class="hospital-info">
+        <h3>🏥 Nearest Hospital</h3>
+        <div class="hospital-name" id="hospitalName"></div>
+        <div class="hospital-details" id="hospitalDetails"></div>
+    </div>
+
+    <div id="result" class="result">
+        <h2>Your Estimated Wait Time</h2>
+        <div class="wait-time" id="waitTime"></div>
+        <p>Please proceed to the hospital listed above. Our medical staff will assess your condition upon arrival and provide immediate care based on severity.</p>
+    </div>
+
+    <div class="emergency-note">
+        <p><strong>⚠ IMPORTANT NOTICE:</strong> If you are experiencing a life-threatening emergency, please call 911 immediately. These wait times are estimates and may vary based on current emergency room conditions and patient volume.</p>
+    </div>
+</div>
+
+<script>
+    const hospitalData = {
+        'kingston': {
+            name: 'Kingston Public Hospital',
+            address: 'North Street, Kingston',
+            phone: '(876) 922-0210',
+            emergency: 'Open 24/7'
+        },
+        'st-andrew': {
+            name: 'University Hospital of the West Indies',
+            address: 'Mona, Kingston 7',
+            phone: '(876) 927-1620',
+            emergency: 'Open 24/7'
+        },
+        'st-thomas': {
+            name: 'Princess Margaret Hospital',
+            address: 'Morant Bay, St. Thomas',
+            phone: '(876) 982-2667',
+            emergency: 'Open 24/7'
+        },
+        'portland': {
+            name: 'Port Antonio Hospital',
+            address: 'Naylor\'s Hill, Port Antonio',
+            phone: '(876) 993-2646',
+            emergency: 'Open 24/7'
+        },
+        'st-mary': {
+            name: 'St. Ann\'s Bay Regional Hospital',
+            address: 'St. Ann\'s Bay',
+            phone: '(876) 972-2272',
+            emergency: 'Open 24/7'
+        },
+        'st-ann': {
+            name: 'St. Ann\'s Bay Regional Hospital',
+            address: 'St. Ann\'s Bay',
+            phone: '(876) 972-2272',
+            emergency: 'Open 24/7'
+        },
+        'trelawny': {
+            name: 'Falmouth Hospital',
+            address: 'Rodney Street, Falmouth',
+            phone: '(876) 954-3206',
+            emergency: 'Open 24/7'
+        },
+        'st-james': {
+            name: 'Cornwall Regional Hospital',
+            address: 'Mount Salem, Montego Bay',
+            phone: '(876) 952-5100',
+            emergency: 'Open 24/7'
+        },
+        'hanover': {
+            name: 'Noel Holmes Hospital',
+            address: 'Lucea, Hanover',
+            phone: '(876) 956-2233',
+            emergency: 'Open 24/7'
+        },
+        'westmoreland': {
+            name: 'Savanna-la-Mar Hospital',
+            address: 'Darling Street, Savanna-la-Mar',
+            phone: '(876) 955-2126',
+            emergency: 'Open 24/7'
+        },
+        'st-elizabeth': {
+            name: 'Black River Hospital',
+            address: 'High Street, Black River',
+            phone: '(876) 965-2212',
+            emergency: 'Open 24/7'
+        },
+        'manchester': {
+            name: 'Mandeville Regional Hospital',
+            address: 'Hargreaves Avenue, Mandeville',
+            phone: '(876) 962-2067',
+            emergency: 'Open 24/7'
+        },
+        'clarendon': {
+            name: 'May Pen Hospital',
+            address: 'May Pen, Clarendon',
+            phone: '(876) 986-2271',
+            emergency: 'Open 24/7'
+        },
+        'st-catherine': {
+            name: 'Spanish Town Hospital',
+            address: 'Burke Road, Spanish Town',
+            phone: '(876) 984-2421',
+            emergency: 'Open 24/7'
+        }
+    };
+
+    const symptomData = {
+        '5-10': { min: 5, max: 10, name: 'Severe Blood Loss' },
+        '10-20-bones': { min: 10, max: 20, name: 'Broken Bones and Fractures' },
+        '12-chest': { min: 12, max: 12, name: 'Sudden Chest Pain' },
+        '15': { min: 15, max: 15, name: 'Difficulty Breathing' },
+        '10-20-neuro': { min: 10, max: 20, name: 'Sudden Neurologic Changes' },
+        '15-30-abdominal': { min: 15, max: 30, name: 'Severe Abdominal Pain' },
+        '15-30-head': { min: 15, max: 30, name: 'Head or Spine Injury' },
+        '12-allergic': { min: 12, max: 12, name: 'Severe Allergic Reaction' }
+    };
+
+    document.getElementById('symptomForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const selectedParish = document.getElementById('parish').value;
+        const selectedSymptom = document.getElementById('symptom').value;
+        
+        if (selectedParish && selectedSymptom) {
+            // Display hospital information
+            const hospital = hospitalData[selectedParish];
+            document.getElementById('hospitalName').textContent = hospital.name;
+            document.getElementById('hospitalDetails').innerHTML = `
+                <p><span class="icon">📍</span><strong>Address:</strong> ${hospital.address}</p>
+                <p><span class="icon">📞</span><strong>Phone:</strong> ${hospital.phone}</p>
+                <p><span class="icon">🚨</span><strong>Emergency:</strong> ${hospital.emergency}</p>
+            `;
+            document.getElementById('hospitalInfo').style.display = 'block';
+            
+            // Calculate wait time
+            const data = symptomData[selectedSymptom];
+            let waitTimeText;
+            
+            if (data.min === data.max) {
+                waitTimeText = `${data.min} minutes`;
+            } else {
+                const avgWait = Math.round((data.min + data.max) / 2);
+                waitTimeText = `${data.min}-${data.max} minutes<br><small style="font-size: 20px; font-weight: 600;">(Average: ${avgWait} min)</small>`;
+            }
+            
+            document.getElementById('waitTime').innerHTML = waitTimeText;
+            document.getElementById('result').style.display = 'block';
+            
+            // Smooth scroll to results
+            document.getElementById('hospitalInfo').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    });
+</script>
+
+
+</body>
+</html>
